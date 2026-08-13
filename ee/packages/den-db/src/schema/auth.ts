@@ -205,7 +205,7 @@ export const OAuthAccessTokenTable = mysqlTable(
   "oauthAccessToken",
   {
     id: denTypeIdColumn("oauthAccessToken", "id").notNull().primaryKey(),
-    token: text("token").notNull(),
+    token: varchar("token", { length: 512 }).notNull(),
     clientId: varchar("client_id", { length: 255 }).notNull(),
     sessionId: denTypeIdColumn("session", "session_id"),
     userId: denTypeIdColumn("user", "user_id"),
@@ -221,7 +221,7 @@ export const OAuthAccessTokenTable = mysqlTable(
     confirmation: text("confirmation"),
   },
   (table) => [
-    index("oauth_access_token_token").on(sql`${table.token}(191)`),
+    index("oauth_access_token_token").on(table.token),
     index("oauth_access_token_client_id").on(table.clientId),
     index("oauth_access_token_session_id").on(table.sessionId),
     index("oauth_access_token_user_id").on(table.userId),

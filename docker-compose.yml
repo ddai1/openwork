@@ -1,0 +1,8 @@
+# Local macOS Docker entry point for the official Den development stack.
+#
+# The included file is maintained by OpenWork:
+# packaging/docker/docker-compose.den-dev.yml
+# It starts MySQL 8.4, the Den API, and the Den web application.
+include:
+  - path: ./packaging/docker/docker-compose.den-dev.yml
+    env_file: .env
